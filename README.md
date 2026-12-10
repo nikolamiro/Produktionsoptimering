@@ -63,3 +63,23 @@ Blueprint eller skapa tjänsterna manuellt i Render Dashboard. Kom ihåg att upp
 ```
 
 Bilderna är illustrationer genererade för kursen och får användas fritt inom uppgiften.
+
+## CI och Lighthouse
+
+GitHub Actions kör `.github/workflows/ci.yml` vid push och pull requests.
+Workflowet kan också startas manuellt under Actions på GitHub. Det installerar
+beroenden med `npm ci`, bygger med `npm run build` och kör Lighthouse CI.
+
+Lighthouse startar produktionsbygget med `npm run preview` på
+`http://127.0.0.1:4173` och gör fem mätningar per sida: `/`, `/meny` och
+`/kontakt` (totalt 15). Inställningarna finns i `lighthouserc.cjs`.
+Mätningarna använder Lighthouse standardprofil för mobil.
+
+
+```bash
+npm ci
+npm run build
+npm run lighthouse
+```
+
+
