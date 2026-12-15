@@ -75,11 +75,10 @@ Lighthouse startar produktionsbygget med `npm run preview` på
 `/kontakt` (totalt 15). Inställningarna finns i `lighthouserc.cjs`.
 Mätningarna använder Lighthouse standardprofil för mobil.
 
-
+Kör lokalt med Node.js 24 och Google Chrome installerat:
 ```bash
 npm ci
 npm run build
 npm run lighthouse
+npm run reports
 ```
-
-

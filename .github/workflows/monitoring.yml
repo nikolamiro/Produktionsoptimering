@@ -1,0 +1,122 @@
+name: Production monitoring
+
+on:
+  schedule:
+    # 06:17 UTC daily (07:17 CET / 08:17 CEST).
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-monitoring
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    name: Monitor ${{ matrix.target }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [baseline, main]
+    env:
+      MONITOR_URL: ${{ matrix.target == 'baseline' && vars.BASELINE_URL || matrix.target == 'main' && vars.SITE_URL || '' }}
+      MONITOR_OUTPUT: reports/generated/${{ matrix.target }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Validate site configuration
+        run: |
+          if [ -z "$MONITOR_URL" ]; then
+            echo "::error::Set repository variables BASELINE_URL and SITE_URL to the deployed Render URLs."
+            exit 1
+          fi
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check deployed routes
+        run: npm run monitor
+
+      - name: Measure deployed site (five runs per page)
+        id: collect
+        run: npm exec -- lhci collect --config=lighthouserc.monitoring.cjs
+
+      - name: Check performance budgets on main
+        if: matrix.target == 'main'
+        run: npm exec -- lhci assert --config=lighthouserc.monitoring.cjs
+
+      - name: Summarize medians
+        if: always() && steps.collect.outcome == 'success'
+        run: npm run reports -- --input .lighthouseci --output "$MONITOR_OUTPUT" --label "${{ matrix.target }}-production"
+
+      - name: Save monitoring reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: monitoring-${{ matrix.target }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .lighthouseci/
+            reports/generated/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 30
+
+  compare:
+    name: Compare baseline and main
+    needs: monitor
+
+    if: always() && needs.monitor.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Download baseline measurements
+        uses: actions/download-artifact@v4
+        with:
+          name: monitoring-baseline-${{ github.run_id }}-${{ github.run_attempt }}
+          path: monitoring-input/baseline
+
+      - name: Download main measurements
+        uses: actions/download-artifact@v4
+        with:
+          name: monitoring-main-${{ github.run_id }}-${{ github.run_attempt }}
+          path: monitoring-input/main
+
+      - name: Compare medians
+        run: |
+          npm run reports:compare -- \
+            --baseline monitoring-input/baseline/reports/generated/baseline/summary.json \
+            --optimized monitoring-input/main/reports/generated/main/summary.json \
+            --output reports/generated/comparison.md
+          cat reports/generated/comparison.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Save comparison
+        uses: actions/upload-artifact@v4
+        with:
+          name: monitoring-comparison-${{ github.run_id }}-${{ github.run_attempt }}
+          path: reports/generated/comparison.md
+          if-no-files-found: error
+          retention-days: 30

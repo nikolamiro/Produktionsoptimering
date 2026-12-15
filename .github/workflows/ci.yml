@@ -28,18 +28,28 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Test monitoring and report calculations
+        run: npm run test:monitoring
+
       - name: Build production assets
         run: npm run build
 
       - name: Run Lighthouse (five runs per page)
+        id: lighthouse
         run: npm run lighthouse
+
+      - name: Summarize medians
+        if: always() && steps.lighthouse.outcome != 'skipped'
+        run: npm run reports -- --output reports/generated/ci --label ci --source-commit "$GITHUB_SHA"
 
       - name: Save Lighthouse reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: lighthouse-reports
-          path: .lighthouseci/
+          path: |
+            .lighthouseci/
+            reports/generated/ci/
           include-hidden-files: true
           if-no-files-found: warn
           retention-days: 14
