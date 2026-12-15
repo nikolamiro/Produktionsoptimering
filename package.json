@@ -1,7 +1,7 @@
 {
   "name": "fikabaren",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
     "images": "node scripts/optimize-images.mjs",
@@ -10,6 +10,8 @@
     "postbuild": "node scripts/build-info.mjs",
     "serve:production": "node scripts/serve-production.mjs",
     "test:ui": "node scripts/test-ui.mjs",
+    "measure": "node scripts/measure-site.mjs",
+    "goals": "node scripts/evaluate-goals.mjs",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",

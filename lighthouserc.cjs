@@ -14,6 +14,10 @@ module.exports = {
     },
     assert: {
       assertions: {
+        'categories:accessibility': [
+          'error',
+          { minScore: 0.95, aggregationMethod: 'median' },
+        ],
         'categories:performance': [
           'error',
           { minScore: 0.8, aggregationMethod: 'median' },

@@ -1,122 +1,109 @@
-name: Production monitoring
+﻿name: Production monitoring
 
 on:
   schedule:
-    # 06:17 UTC 
     - cron: '17 6 * * *'
   workflow_dispatch:
+  workflow_run:
+    workflows: ['Build and Lighthouse CI']
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
 
 concurrency:
   group: production-monitoring
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
-  monitor:
-    name: Monitor ${{ matrix.target }}
+  deployment:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Wait for the exact Render deployment
+        if: github.event_name == 'workflow_run'
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          EXPECTED_COMMIT: ${{ github.event.workflow_run.head_sha }}
+        run: node scripts/wait-deployment.mjs
+
+  measure:
+    needs: deployment
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
         target: [baseline, main]
     env:
       MONITOR_URL: ${{ matrix.target == 'baseline' && vars.BASELINE_URL || matrix.target == 'main' && vars.SITE_URL || '' }}
-      MONITOR_OUTPUT: reports/generated/${{ matrix.target }}
-
+      MONITOR_OUTPUT: reports/generated/availability
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v7
         with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           persist-credentials: false
-
-      - name: Validate site configuration
-        run: |
-          if [ -z "$MONITOR_URL" ]; then
-            echo "::error::Set repository variables BASELINE_URL and SITE_URL to the deployed Render URLs."
-            exit 1
-          fi
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Check deployed routes
+      - run: npm ci
+      - name: Check HTTP status and app HTML
         run: npm run monitor
-
-      - name: Measure deployed site (five runs per page)
-        id: collect
-        run: npm exec -- lhci collect --config=lighthouserc.monitoring.cjs
-
-      - name: Check performance budgets on main
-        if: matrix.target == 'main'
-        run: npm exec -- lhci assert --config=lighthouserc.monitoring.cjs
-
-      - name: Summarize medians
-        if: always() && steps.collect.outcome == 'success'
-        run: npm run reports -- --input .lighthouseci --output "$MONITOR_OUTPUT" --label "${{ matrix.target }}-production"
-
-      - name: Save monitoring reports
+      - name: Five cold and five warm visits per page
+        run: npm run measure -- --url "$MONITOR_URL" --label "${{ matrix.target }}-production" --output reports/generated/measurement
+      - name: Record actual cache, compression and CDN headers
+        if: always()
+        run: node scripts/audit-http.mjs --url "$MONITOR_URL" --output reports/generated/http
+      - name: Save dated monitoring history and raw reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: monitoring-${{ matrix.target }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            .lighthouseci/
-            reports/generated/
+          path: reports/generated/
           include-hidden-files: true
           if-no-files-found: warn
           retention-days: 30
 
   compare:
-    name: Compare baseline and main
-    needs: monitor
-
-    if: always() && needs.monitor.result != 'cancelled'
+    needs: measure
+    if: always() && needs.measure.result != 'cancelled'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v7
         with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           persist-credentials: false
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
-
-      - name: Download baseline measurements
-        uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v4
         with:
           name: monitoring-baseline-${{ github.run_id }}-${{ github.run_attempt }}
           path: monitoring-input/baseline
-
-      - name: Download main measurements
-        uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v4
         with:
           name: monitoring-main-${{ github.run_id }}-${{ github.run_attempt }}
           path: monitoring-input/main
-
-      - name: Compare medians
-        run: |
-          npm run reports:compare -- \
-            --baseline monitoring-input/baseline/reports/generated/baseline/summary.json \
-            --optimized monitoring-input/main/reports/generated/main/summary.json \
-            --output reports/generated/comparison.md
-          cat reports/generated/comparison.md >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Save comparison
+      - name: Check assignment goals and compare cold visits
+        run: npm run goals -- --baseline monitoring-input/baseline/measurement/cold/summary.json --optimized monitoring-input/main/measurement/cold/summary.json --output reports/generated/goals
+      - name: Compare warm visits
+        if: always()
+        run: npm run goals -- --baseline monitoring-input/baseline/measurement/warm/summary.json --optimized monitoring-input/main/measurement/warm/summary.json --output reports/generated/warm
+      - name: Save comparison even when a target is missed
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: monitoring-comparison-${{ github.run_id }}-${{ github.run_attempt }}
-          path: reports/generated/comparison.md
-          if-no-files-found: error
+          path: reports/generated/
           retention-days: 30
