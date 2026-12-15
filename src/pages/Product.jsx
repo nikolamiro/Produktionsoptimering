@@ -1,8 +1,7 @@
 import Image from '../components/Image'
 import { Link, useParams } from 'react-router-dom'
-import _ from 'lodash'
 import products, { categories } from '../data/products'
-import reviews from '../data/reviews.json'
+import reviewData from '../data/generated-reviews.json'
 import { useCart } from '../context/CartContext'
 import { formatPrice } from '../utils/format'
 import ReviewList from '../components/ReviewList'
@@ -12,7 +11,7 @@ import Icon from '../components/Icon'
 export default function Product() {
   const { id } = useParams()
   const { add } = useCart()
-  const product = _.find(products, { id })
+  const product = products.find(product => product.id === id)
 
   if (!product) {
     return (
@@ -23,9 +22,9 @@ export default function Product() {
     )
   }
 
-  const productReviews = _.orderBy(_.filter(reviews, { productId: id }), ['date'], ['desc'])
-  const avg = _.round(_.meanBy(productReviews, 'rating'), 1)
-  const related = _.sampleSize(_.filter(products, (p) => p.category === product.category && p.id !== id), 3)
+  const productReviews = reviewData[id].reviews
+  const avg = reviewData[id].average
+  const related = products.filter(p => p.category === product.category && p.id !== id).slice(0, 3)
 
   return (
     <div className="page">
@@ -34,7 +33,7 @@ export default function Product() {
         <Image src={product.image} alt={product.name} className="product-img" />
         <div className="product-info">
           <div className="page-title">{product.name}</div>
-          <div className="muted">{categories[product.category]} · ★ {avg} ({productReviews.length} omdömen)</div>
+          <div className="muted">{categories[product.category]} · ★ {avg} ({reviewData[id].count} omdömen)</div>
           <p className="product-desc">{product.description}</p>
           <div className="price big">{formatPrice(product.price)}</div>
           {product.allergens.length > 0 && (

@@ -1,16 +1,16 @@
 import { Routes, Route, useLocation } from 'react-router-dom'
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import PromoBanner from './components/PromoBanner'
 import CookieBanner from './components/CookieBanner'
 import Home from './pages/Home'
-import Menu from './pages/Menu'
-import Product from './pages/Product'
-import About from './pages/About'
-import Contact from './pages/Contact'
-import Cart from './pages/Cart'
-import NotFound from './pages/NotFound'
+const Menu = lazy(() => import('./pages/Menu'))
+const Product = lazy(() => import('./pages/Product'))
+const About = lazy(() => import('./pages/About'))
+const Contact = lazy(() => import('./pages/Contact'))
+const Cart = lazy(() => import('./pages/Cart'))
+const NotFound = lazy(() => import('./pages/NotFound'))
 
 export default function App() {
   const location = useLocation()
@@ -25,6 +25,7 @@ export default function App() {
       <PromoBanner />
       <Header />
       <div className="content">
+        <Suspense fallback={<p role="status">Laddar sidan…</p>}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/meny" element={<Menu />} />
@@ -34,6 +35,7 @@ export default function App() {
           <Route path="/varukorg" element={<Cart />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
       </div>
       <Footer />
       <CookieBanner />

@@ -1,26 +1,28 @@
-import { useCallback, useState } from 'react'
-import _ from 'lodash'
+import { useState } from 'react'
 import ProductCard from '../components/ProductCard'
 import products, { categories } from '../data/products'
 
 export default function Menu() {
-  const [query, setQuery] = useState('')
   const [input, setInput] = useState('')
   const [category, setCategory] = useState('alla')
   const [sort, setSort] = useState('popular')
 
-  const updateQuery = useCallback(_.debounce((q) => setQuery(q), 250), [])
+  const query = input.trim().toLowerCase()
 
   let filtered = products.filter(
     (p) =>
       (category === 'alla' || p.category === category) &&
       (p.name.toLowerCase().includes(query.toLowerCase()) || p.description.toLowerCase().includes(query.toLowerCase()))
   )
-  if (sort === 'price-asc') filtered = _.sortBy(filtered, 'price')
-  if (sort === 'price-desc') filtered = _.reverse(_.sortBy(filtered, 'price'))
-  if (sort === 'popular') filtered = _.sortBy(filtered, (p) => (p.popular ? 0 : 1))
+  if (sort === 'price-asc') filtered = filtered.slice().sort((a, b) => a.price - b.price)
+  if (sort === 'price-desc') filtered = filtered.slice().sort((a, b) => b.price - a.price)
+  if (sort === 'popular') filtered = filtered.slice().sort((a, b) => Number(b.popular) - Number(a.popular))
 
-  const grouped = _.groupBy(filtered, 'category')
+  const grouped = {}
+  for (const product of filtered) {
+    if (!grouped[product.category]) grouped[product.category] = []
+    grouped[product.category].push(product)
+  }
 
   return (
     <div className="page">
@@ -34,7 +36,6 @@ export default function Menu() {
           value={input}
           onChange={(e) => {
             setInput(e.target.value)
-            updateQuery(e.target.value)
           }}
         />
         <select value={sort} onChange={(e) => setSort(e.target.value)}>

@@ -7,3 +7,5 @@ reports/**/raw/
 monitoring-input/
 src/assets/optimized/
 src/data/generated-images.js
+src/data/generated-home.json
+src/data/generated-reviews.json
