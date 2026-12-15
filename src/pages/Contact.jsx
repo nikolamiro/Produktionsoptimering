@@ -2,6 +2,7 @@ import { useState } from 'react'
 
 export default function Contact() {
   const [sent, setSent] = useState(false)
+  const [showMap, setShowMap] = useState(false)
   const [form, setForm] = useState({ name: '', email: '', subject: 'bestallning', message: '' })
 
   const update = (field) => (e) => setForm({ ...form, [field]: e.target.value })
@@ -36,12 +37,12 @@ export default function Contact() {
           <p><b>Adress:</b> Kanelgatan 12, 123 45 Bullerby</p>
           <p><b>Telefon:</b> 012-345 67 89</p>
           <p><b>E-post:</b> hej@fikabaren.se</p>
-          <iframe
+          {showMap ? <iframe
             title="Karta över Fikabarens område"
             loading="lazy"
             className="map"
             src="https://www.google.com/maps?q=Stortorget%20Stockholm&output=embed"
-          />
+          /> : <button className="btn btn-small" onClick={() => setShowMap(true)}>Visa karta</button>}
         </div>
       </div>
     </div>

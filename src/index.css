@@ -743,5 +743,6 @@ h2 { font-family: Georgia, serif; color: var(--brown); font-size: 2rem; margin: 
 .form input, .form select, .form textarea { min-width: 0; }
 .hero-text { color: #fff3e4; }
 .page-title { line-height: 1.2; }
+.content { min-height: 100vh; }
 @media (max-width: 480px) { .header-inner { padding: .5rem; } .header-actions { gap: .25rem; } .hero-overlay { padding: 1.25rem; } .cookie-banner { flex-wrap: wrap; } .cart-row { gap: .5rem; padding: .5rem; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

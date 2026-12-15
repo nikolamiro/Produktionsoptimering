@@ -5,10 +5,10 @@ import Footer from './components/Footer'
 import PromoBanner from './components/PromoBanner'
 import CookieBanner from './components/CookieBanner'
 import Home from './pages/Home'
-const Menu = lazy(() => import('./pages/Menu'))
+import Menu from './pages/Menu'
 const Product = lazy(() => import('./pages/Product'))
 const About = lazy(() => import('./pages/About'))
-const Contact = lazy(() => import('./pages/Contact'))
+import Contact from './pages/Contact'
 const Cart = lazy(() => import('./pages/Cart'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
