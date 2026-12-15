@@ -1,0 +1,30 @@
+[
+  {
+    "route": "/",
+    "violations": []
+  },
+  {
+    "route": "/meny",
+    "violations": []
+  },
+  {
+    "route": "/kontakt",
+    "violations": []
+  },
+  {
+    "route": "/om-oss",
+    "violations": []
+  },
+  {
+    "route": "/meny/kanelbulle",
+    "violations": []
+  },
+  {
+    "route": "/varukorg",
+    "violations": []
+  },
+  {
+    "route": "/saknas",
+    "violations": []
+  }
+]

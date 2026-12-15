@@ -7,45 +7,45 @@ Gränserna läses från lighthouserc.cjs. Alla poäng visas på skalan 0–100.
 
 ## Baseline
 
-Källa: http://127.0.0.1:4173. Mätt: 2026-12-10T01:07:24.373Z – 2026-12-10T01:09:48.205Z.
+Källa: https://fikabaren-baseline-5998.onrender.com. Mätt: 2026-12-15T09:26:41.763Z – 2026-12-15T09:28:31.153Z.
 
 Lighthouse 13.8.0, mobile, simulate.
 
-Uppgiven källrevision: 418acc1.
+Uppgiven källrevision: 418acc17c870e196682c6be29c62ef55eef05059.
 
 [Enskilda körningar](baseline/runs.md) · [Mätdata och metadata](baseline/summary.json)
 
 | Sida | Mätvärde | Median | Gräns | Resultat |
 | --- | --- | ---: | ---: | --- |
-| / | Performance poäng | 66.00 | ≥ 80.00 | Ej godkänd |
-| / | Accessibility poäng | 42.00 | — | Ingen gräns |
+| / | Performance poäng | 69.00 | ≥ 80.00 | Ej godkänd |
+| / | Accessibility poäng | 42.00 | ≥ 95.00 | Ej godkänd |
 | / | Best practices poäng | 100.00 | — | Ingen gräns |
-| / | SEO poäng | 67.00 | — | Ingen gräns |
-| / | FCP ms | 1877.96 | — | Ingen gräns |
-| / | LCP ms | 62577.63 | ≤ 2500.00 | Ej godkänd |
+| / | SEO poäng | 73.00 | — | Ingen gräns |
+| / | FCP ms | 1997.93 | — | Ingen gräns |
+| / | LCP ms | 14057.76 | ≤ 2500.00 | Ej godkänd |
 | / | CLS | 0.0850 | ≤ 0.1000 | Godkänd |
-| / | TBT ms | 289.00 | ≤ 200.00 | Ej godkänd |
-| /meny | Performance poäng | 73.00 | ≥ 80.00 | Ej godkänd |
-| /meny | Accessibility poäng | 41.00 | — | Ingen gräns |
+| / | TBT ms | 169.00 | ≤ 200.00 | Godkänd |
+| /meny | Performance poäng | 76.00 | ≥ 80.00 | Ej godkänd |
+| /meny | Accessibility poäng | 41.00 | ≥ 95.00 | Ej godkänd |
 | /meny | Best practices poäng | 100.00 | — | Ingen gräns |
-| /meny | SEO poäng | 67.00 | — | Ingen gräns |
-| /meny | FCP ms | 1876.21 | — | Ingen gräns |
-| /meny | LCP ms | 38059.74 | ≤ 2500.00 | Ej godkänd |
+| /meny | SEO poäng | 73.00 | — | Ingen gräns |
+| /meny | FCP ms | 1992.64 | — | Ingen gräns |
+| /meny | LCP ms | 6247.50 | ≤ 2500.00 | Ej godkänd |
 | /meny | CLS | 0.0000 | ≤ 0.1000 | Godkänd |
-| /meny | TBT ms | 83.00 | ≤ 200.00 | Godkänd |
+| /meny | TBT ms | 13.50 | ≤ 200.00 | Godkänd |
 | /kontakt | Performance poäng | 75.00 | ≥ 80.00 | Ej godkänd |
-| /kontakt | Accessibility poäng | 37.00 | — | Ingen gräns |
+| /kontakt | Accessibility poäng | 37.00 | ≥ 95.00 | Ej godkänd |
 | /kontakt | Best practices poäng | 100.00 | — | Ingen gräns |
-| /kontakt | SEO poäng | 75.00 | — | Ingen gräns |
-| /kontakt | FCP ms | 1866.76 | — | Ingen gräns |
-| /kontakt | LCP ms | 7821.61 | ≤ 2500.00 | Ej godkänd |
+| /kontakt | SEO poäng | 82.00 | — | Ingen gräns |
+| /kontakt | FCP ms | 1992.79 | — | Ingen gräns |
+| /kontakt | LCP ms | 6872.91 | ≤ 2500.00 | Ej godkänd |
 | /kontakt | CLS | 0.0002 | ≤ 0.1000 | Godkänd |
-| /kontakt | TBT ms | 51.00 | ≤ 200.00 | Godkänd |
+| /kontakt | TBT ms | 23.00 | ≤ 200.00 | Godkänd |
 
 ## Före och efter
 
 Eftermätning saknas. Inga förbättringsvärden redovisas ännu.
 Spara en verklig eftermätning i optimized/summary.json och kör kommandot igen.
 
-Den sparade lokala baslinjens ursprung beskrivs i [baseline/README.md](baseline/README.md).
+Baslinjens ursprung beskrivs i [baseline/README.md](baseline/README.md).
 Metod och instruktioner finns i [README.md](README.md).

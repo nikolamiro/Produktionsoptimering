@@ -1,0 +1,48 @@
+{
+  "version": "1.0.0",
+  "commit": "d37571cf6a50dd66a418d37d81bdfb49c757cf5f",
+  "files": [
+    {
+      "name": "About-Ydtz3EWC.js",
+      "rawBytes": 207333,
+      "gzipBytes": 70651,
+      "brotliBytes": 61191
+    },
+    {
+      "name": "Cart-ENgH7nbQ.js",
+      "rawBytes": 1842,
+      "gzipBytes": 737,
+      "brotliBytes": 666
+    },
+    {
+      "name": "index-C786vFt-.css",
+      "rawBytes": 9022,
+      "gzipBytes": 2639,
+      "brotliBytes": 2256
+    },
+    {
+      "name": "index-DilRUwcn.js",
+      "rawBytes": 282379,
+      "gzipBytes": 88930,
+      "brotliBytes": 77112
+    },
+    {
+      "name": "jsx-runtime-DyZJNswf.js",
+      "rawBytes": 8784,
+      "gzipBytes": 3328,
+      "brotliBytes": 2987
+    },
+    {
+      "name": "NotFound-CBn4UdXv.js",
+      "rawBytes": 379,
+      "gzipBytes": 273,
+      "brotliBytes": 241
+    },
+    {
+      "name": "Product-CdPdjmZa.js",
+      "rawBytes": 25658,
+      "gzipBytes": 3203,
+      "brotliBytes": 2765
+    }
+  ]
+}

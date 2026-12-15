@@ -124,7 +124,7 @@ export function renderOverview(baseline, optimized) {
     lines.push('Spara en verklig eftermätning i optimized/summary.json och kör kommandot igen.')
   }
   lines.push('')
-  lines.push('Den sparade lokala baslinjens ursprung beskrivs i [baseline/README.md](baseline/README.md).')
+  lines.push('Baslinjens ursprung beskrivs i [baseline/README.md](baseline/README.md).')
   lines.push('Metod och instruktioner finns i [README.md](README.md).')
   lines.push('')
   return lines.join('\n')

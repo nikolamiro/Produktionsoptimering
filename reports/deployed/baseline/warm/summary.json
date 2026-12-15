@@ -1,0 +1,505 @@
+{
+  "schemaVersion": 1,
+  "label": "baseline-production-warm",
+  "generatedAt": "2026-12-15T09:40:24.779Z",
+  "measuredFrom": "2026-12-15T09:38:10.364Z",
+  "measuredTo": "2026-12-15T09:40:16.666Z",
+  "sourceCommit": null,
+  "toolingCommit": "7c6893f70d65194714344b50c83bb8313f14f5c4",
+  "cacheMode": "warm",
+  "environment": {
+    "origin": "https://fikabaren-baseline-5998.onrender.com",
+    "lighthouseVersion": "13.8.0",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "formFactor": "mobile",
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "screenEmulation": {
+      "mobile": true,
+      "width": 412,
+      "height": 823,
+      "deviceScaleFactor": 1.75,
+      "disabled": false
+    }
+  },
+  "pages": [
+    {
+      "path": "/",
+      "runs": [
+        {
+          "filename": "lhr-home-1.json",
+          "sha256": "b3ed13bf003df9c264759960dabf22ab50806b3cdaf11b4debea893096e19e6c",
+          "url": "https://fikabaren-baseline-5998.onrender.com/",
+          "measuredAt": "2026-12-15T09:38:10.364Z",
+          "values": {
+            "performance": 82,
+            "accessibility": 42,
+            "bestPractices": 100,
+            "seo": 73,
+            "fcp": 931.6033635498047,
+            "lcp": 1002.2042317749024,
+            "cls": 0.08502551935617697,
+            "tbt": 634.7017364501953
+          }
+        },
+        {
+          "filename": "lhr-home-2.json",
+          "sha256": "f5a12e817a931e34509344cf0c31893197837a3b5c0cf1bc537abca9b5c38a51",
+          "url": "https://fikabaren-baseline-5998.onrender.com/",
+          "measuredAt": "2026-12-15T09:38:19.239Z",
+          "values": {
+            "performance": 90,
+            "accessibility": 42,
+            "bestPractices": 100,
+            "seo": 73,
+            "fcp": 930.4702635498047,
+            "lcp": 1001.0711317749024,
+            "cls": 0.08502551935617697,
+            "tbt": 337.7017364501953
+          }
+        },
+        {
+          "filename": "lhr-home-3.json",
+          "sha256": "23b015d24d4f819f8539959c2612bf37d43901a12b0d037e6759acee3ad55924",
+          "url": "https://fikabaren-baseline-5998.onrender.com/",
+          "measuredAt": "2026-12-15T09:38:27.970Z",
+          "values": {
+            "performance": 83,
+            "accessibility": 42,
+            "bestPractices": 100,
+            "seo": 73,
+            "fcp": 935.1795635498047,
+            "lcp": 1005.7804317749024,
+            "cls": 0.08502551935617697,
+            "tbt": 623.7017364501953
+          }
+        },
+        {
+          "filename": "lhr-home-4.json",
+          "sha256": "fe35acffbcb5ed7d2474a63f0ea55798a9ea1ea5d58cec5fadaac88b11a753a0",
+          "url": "https://fikabaren-baseline-5998.onrender.com/",
+          "measuredAt": "2026-12-15T09:38:36.912Z",
+          "values": {
+            "performance": 84,
+            "accessibility": 42,
+            "bestPractices": 100,
+            "seo": 73,
+            "fcp": 931.3420635498047,
+            "lcp": 1001.9429317749023,
+            "cls": 0.08502551935617697,
+            "tbt": 554.2017364501952
+          }
+        },
+        {
+          "filename": "lhr-home-5.json",
+          "sha256": "e91a605017d497208cb4cda5e3f2dc3e8bb10cacb1a029b012f0abdecb84c0ed",
+          "url": "https://fikabaren-baseline-5998.onrender.com/",
+          "measuredAt": "2026-12-15T09:38:45.522Z",
+          "values": {
+            "performance": 84,
+            "accessibility": 42,
+            "bestPractices": 100,
+            "seo": 73,
+            "fcp": 930.4842635498047,
+            "lcp": 1001.0851317749025,
+            "cls": 0.08502551935617697,
+            "tbt": 557.2017364501954
+          }
+        }
+      ],
+      "medians": {
+        "performance": 84,
+        "accessibility": 42,
+        "bestPractices": 100,
+        "seo": 73,
+        "fcp": 931.3420635498047,
+        "lcp": 1001.9429317749023,
+        "cls": 0.08502551935617697,
+        "tbt": 557.2017364501954
+      },
+      "deliveryMedians": {
+        "ttfb": 17,
+        "transferBytes": 5806,
+        "requests": 27,
+        "javascriptBytes": 5245783,
+        "javascriptTransferBytes": 598,
+        "cacheShare": 0.3333333333333333
+      },
+      "deliveryRuns": [
+        {
+          "path": "/",
+          "run": 1,
+          "ttfb": 21,
+          "transferBytes": 5789,
+          "requests": 27,
+          "javascriptBytes": 5245783,
+          "javascriptTransferBytes": 596,
+          "cacheShare": 0.3333333333333333
+        },
+        {
+          "path": "/",
+          "run": 2,
+          "ttfb": 17,
+          "transferBytes": 5806,
+          "requests": 27,
+          "javascriptBytes": 5245783,
+          "javascriptTransferBytes": 598,
+          "cacheShare": 0.3333333333333333
+        },
+        {
+          "path": "/",
+          "run": 3,
+          "ttfb": 15,
+          "transferBytes": 5806,
+          "requests": 27,
+          "javascriptBytes": 5245783,
+          "javascriptTransferBytes": 598,
+          "cacheShare": 0.3333333333333333
+        },
+        {
+          "path": "/",
+          "run": 4,
+          "ttfb": 17,
+          "transferBytes": 5806,
+          "requests": 27,
+          "javascriptBytes": 5245783,
+          "javascriptTransferBytes": 598,
+          "cacheShare": 0.3333333333333333
+        },
+        {
+          "path": "/",
+          "run": 5,
+          "ttfb": 20,
+          "transferBytes": 5806,
+          "requests": 27,
+          "javascriptBytes": 5245783,
+          "javascriptTransferBytes": 598,
+          "cacheShare": 0.3333333333333333
+        }
+      ],
+      "axeViolations": 10,
+      "axeSerious": 6
+    },
+    {
+      "path": "/meny",
+      "runs": [
+        {
+          "filename": "lhr-meny-1.json",
+          "sha256": "8019359e180e9622da053d79b4ecd7db1313b429ebb79bcd4f3afe4db303a706",
+          "url": "https://fikabaren-baseline-5998.onrender.com/meny",
+          "measuredAt": "2026-12-15T09:39:04.229Z",
+          "values": {
+            "performance": 87,
+            "accessibility": 41,
+            "bestPractices": 100,
+            "seo": 73,
+            "fcp": 930.3516635498047,
+            "lcp": 1071.5534,
+            "cls": 0.08602654226330217,
+            "tbt": 446.7017364501953
+          }
+        },
+        {
+          "filename": "lhr-meny-2.json",
+          "sha256": "6413ed0c69c4a9a242ff9d8ffdfc52e5df2533b5e022ec38f222b05d61b9217b",
+          "url": "https://fikabaren-baseline-5998.onrender.com/meny",
+          "measuredAt": "2026-12-15T09:39:10.663Z",
+          "values": {
+            "performance": 100,
+            "accessibility": 41,
+            "bestPractices": 100,
+            "seo": 73,
+            "fcp": 933.0232635498047,
+            "lcp": 1074.225,
+            "cls": 0,
+            "tbt": 43.7017364501952
+          }
+        },
+        {
+          "filename": "lhr-meny-3.json",
+          "sha256": "9b2d4e93c160320828b733e44665c035f112b884269b0078e9e2b68b50724e7b",
+          "url": "https://fikabaren-baseline-5998.onrender.com/meny",
+          "measuredAt": "2026-12-15T09:39:17.405Z",
+          "values": {
+            "performance": 100,
+            "accessibility": 41,
+            "bestPractices": 100,
+            "seo": 73,
+            "fcp": 929.4589635498047,
+            "lcp": 1070.6607,
+            "cls": 0,
+            "tbt": 57.2017364501952
+          }
+        },
+        {
+          "filename": "lhr-meny-4.json",
+          "sha256": "c2177153e9205e7a90d2b45862116fdbd733812d0468b1603f2002de6c96dc6e",
+          "url": "https://fikabaren-baseline-5998.onrender.com/meny",
+          "measuredAt": "2026-12-15T09:39:24.134Z",
+          "values": {
+            "performance": 99,
+            "accessibility": 41,
+            "bestPractices": 100,
+            "seo": 73,
+            "fcp": 932.7368635498046,
+            "lcp": 1073.9386,
+            "cls": 0,
+            "tbt": 148.7017364501953
+          }
+        },
+        {
+          "filename": "lhr-meny-5.json",
+          "sha256": "81d49eae28587656518230d0c268bb1a943cfad04482af19b7a8e6e1250d3c99",
+          "url": "https://fikabaren-baseline-5998.onrender.com/meny",
+          "measuredAt": "2026-12-15T09:39:30.747Z",
+          "values": {
+            "performance": 99,
+            "accessibility": 41,
+            "bestPractices": 100,
+            "seo": 73,
+            "fcp": 930.2651635498047,
+            "lcp": 1071.4669,
+            "cls": 0,
+            "tbt": 105.7017364501952
+          }
+        }
+      ],
+      "medians": {
+        "performance": 99,
+        "accessibility": 41,
+        "bestPractices": 100,
+        "seo": 73,
+        "fcp": 930.3516635498047,
+        "lcp": 1071.5534,
+        "cls": 0,
+        "tbt": 105.7017364501952
+      },
+      "deliveryMedians": {
+        "ttfb": 19,
+        "transferBytes": 5475,
+        "requests": 23,
+        "javascriptBytes": 5245783,
+        "javascriptTransferBytes": 598,
+        "cacheShare": 0.2608695652173913
+      },
+      "deliveryRuns": [
+        {
+          "path": "/meny",
+          "run": 1,
+          "ttfb": 18,
+          "transferBytes": 5473,
+          "requests": 23,
+          "javascriptBytes": 5245783,
+          "javascriptTransferBytes": 598,
+          "cacheShare": 0.2608695652173913
+        },
+        {
+          "path": "/meny",
+          "run": 2,
+          "ttfb": 22,
+          "transferBytes": 5475,
+          "requests": 23,
+          "javascriptBytes": 5245783,
+          "javascriptTransferBytes": 598,
+          "cacheShare": 0.2608695652173913
+        },
+        {
+          "path": "/meny",
+          "run": 3,
+          "ttfb": 19,
+          "transferBytes": 5475,
+          "requests": 23,
+          "javascriptBytes": 5245783,
+          "javascriptTransferBytes": 598,
+          "cacheShare": 0.2608695652173913
+        },
+        {
+          "path": "/meny",
+          "run": 4,
+          "ttfb": 19,
+          "transferBytes": 5475,
+          "requests": 23,
+          "javascriptBytes": 5245783,
+          "javascriptTransferBytes": 598,
+          "cacheShare": 0.2608695652173913
+        },
+        {
+          "path": "/meny",
+          "run": 5,
+          "ttfb": 17,
+          "transferBytes": 5475,
+          "requests": 23,
+          "javascriptBytes": 5245783,
+          "javascriptTransferBytes": 598,
+          "cacheShare": 0.2608695652173913
+        }
+      ],
+      "axeViolations": 10,
+      "axeSerious": 6
+    },
+    {
+      "path": "/kontakt",
+      "runs": [
+        {
+          "filename": "lhr-kontakt-1.json",
+          "sha256": "559ec349e598e939c5ed7960aea7281ebb6efae6ff9a6ea5a6b9f8094387304f",
+          "url": "https://fikabaren-baseline-5998.onrender.com/kontakt",
+          "measuredAt": "2026-12-15T09:39:48.679Z",
+          "values": {
+            "performance": 89,
+            "accessibility": 37,
+            "bestPractices": 100,
+            "seo": 82,
+            "fcp": 989.6302000000001,
+            "lcp": 1090.6302,
+            "cls": 0.0002482067129450091,
+            "tbt": 437
+          }
+        },
+        {
+          "filename": "lhr-kontakt-2.json",
+          "sha256": "e0ce67ff1ade409ab56baf7a3fdec141582c6f58569eacfc5f7d0c0bb69d1b46",
+          "url": "https://fikabaren-baseline-5998.onrender.com/kontakt",
+          "measuredAt": "2026-12-15T09:39:55.683Z",
+          "values": {
+            "performance": 100,
+            "accessibility": 37,
+            "bestPractices": 100,
+            "seo": 82,
+            "fcp": 969.8586,
+            "lcp": 969.8586,
+            "cls": 0.0002482067129450091,
+            "tbt": 35
+          }
+        },
+        {
+          "filename": "lhr-kontakt-3.json",
+          "sha256": "528e2ee26090f281b4ef4e4a803c65c067856abc5051a9b2bf53ee6a6ab5d9ee",
+          "url": "https://fikabaren-baseline-5998.onrender.com/kontakt",
+          "measuredAt": "2026-12-15T09:40:02.718Z",
+          "values": {
+            "performance": 99,
+            "accessibility": 37,
+            "bestPractices": 100,
+            "seo": 82,
+            "fcp": 963.5581,
+            "lcp": 963.5581,
+            "cls": 0.0002482067129450091,
+            "tbt": 149
+          }
+        },
+        {
+          "filename": "lhr-kontakt-4.json",
+          "sha256": "4bd3871d0914ec9df4031ba53e24a0535bb08b67a37570b59ea07c755d590a7d",
+          "url": "https://fikabaren-baseline-5998.onrender.com/kontakt",
+          "measuredAt": "2026-12-15T09:40:09.595Z",
+          "values": {
+            "performance": 93,
+            "accessibility": 37,
+            "bestPractices": 100,
+            "seo": 82,
+            "fcp": 976.7498,
+            "lcp": 976.7498,
+            "cls": 0.0002482067129450091,
+            "tbt": 324
+          }
+        },
+        {
+          "filename": "lhr-kontakt-5.json",
+          "sha256": "16f5720fb5130febbf891b7b5e84127e13061f2a3fc030a1902c000902e0c8a9",
+          "url": "https://fikabaren-baseline-5998.onrender.com/kontakt",
+          "measuredAt": "2026-12-15T09:40:16.666Z",
+          "values": {
+            "performance": 95,
+            "accessibility": 37,
+            "bestPractices": 100,
+            "seo": 82,
+            "fcp": 966.9153,
+            "lcp": 966.9153,
+            "cls": 0.0002482067129450091,
+            "tbt": 269.0000000000001
+          }
+        }
+      ],
+      "medians": {
+        "performance": 95,
+        "accessibility": 37,
+        "bestPractices": 100,
+        "seo": 82,
+        "fcp": 969.8586,
+        "lcp": 969.8586,
+        "cls": 0.0002482067129450091,
+        "tbt": 269.0000000000001
+      },
+      "deliveryMedians": {
+        "ttfb": 19,
+        "transferBytes": 2567,
+        "requests": 28,
+        "javascriptBytes": 7067457,
+        "javascriptTransferBytes": 598,
+        "cacheShare": 0.7586206896551724
+      },
+      "deliveryRuns": [
+        {
+          "path": "/kontakt",
+          "run": 1,
+          "ttfb": 18,
+          "transferBytes": 2564,
+          "requests": 28,
+          "javascriptBytes": 7067457,
+          "javascriptTransferBytes": 598,
+          "cacheShare": 0.7586206896551724
+        },
+        {
+          "path": "/kontakt",
+          "run": 2,
+          "ttfb": 25,
+          "transferBytes": 2567,
+          "requests": 28,
+          "javascriptBytes": 7067457,
+          "javascriptTransferBytes": 598,
+          "cacheShare": 0.7586206896551724
+        },
+        {
+          "path": "/kontakt",
+          "run": 3,
+          "ttfb": 19,
+          "transferBytes": 2566,
+          "requests": 28,
+          "javascriptBytes": 7067457,
+          "javascriptTransferBytes": 598,
+          "cacheShare": 0.7586206896551724
+        },
+        {
+          "path": "/kontakt",
+          "run": 4,
+          "ttfb": 17,
+          "transferBytes": 2569,
+          "requests": 28,
+          "javascriptBytes": 7067457,
+          "javascriptTransferBytes": 598,
+          "cacheShare": 0.7586206896551724
+        },
+        {
+          "path": "/kontakt",
+          "run": 5,
+          "ttfb": 19,
+          "transferBytes": 2573,
+          "requests": 28,
+          "javascriptBytes": 7067457,
+          "javascriptTransferBytes": 600,
+          "cacheShare": 0.7586206896551724
+        }
+      ],
+      "axeViolations": 11,
+      "axeSerious": 7
+    }
+  ]
+}

@@ -1,89 +1,95 @@
-# Fikabaren ☕
+# Fikabaren – produktionsoptimerad frontend
 
-Fikabaren är webbplatsen för ett litet hantverksbageri och kafé. Applikationen är byggd med
-**React** och **Vite** och används som utgångspunkt i gruppuppgiften *Produktionsoptimerad frontend*.
+React/Vite-applikation med responsiva bilder, mindre JavaScript, förbättrad
+tillgänglighet och automatiska kontroller av produktionens leverans.
 
-> ⚠️ Applikationen fungerar, men den är **inte** optimerad för produktion. Den innehåller
-> avsiktliga brister inom prestanda, leverans och tillgänglighet. Er uppgift är att mäta, hitta och
-> åtgärda dem.
+## Publicerade versioner
 
-## Sidor
+- Baseline: https://fikabaren-baseline-5998.onrender.com — `baseline`, `v0.1.0-baseline`.
+- Produktion: https://produktionsoptimering.onrender.com — `main`, `v1.0.0` efter godkänd publicering.
+- Repository och PR:er: https://github.com/nikolamiro/Produktionsoptimering
 
-| Route | Innehåll |
-| --- | --- |
-| `/` | Startsida med hero, veckans favoriter, galleri, recensioner och nyhetsbrev |
-| `/meny` | Hela menyn med sök, sortering och kategorifilter |
-| `/meny/:id` | Produktsida, t.ex. `/meny/kanelbulle` |
-| `/om-oss` | Historia, statistik (diagram) och personal |
-| `/kontakt` | Kontaktformulär och karta |
-| `/varukorg` | Varukorg (sparas i `localStorage`) |
+Baseline-koden behålls oförändrad. Slutversionens publicering väntar på godkänd
+merge. Rapporternas JSON-filer anger de faktiskt uppmätta revisionerna.
 
-## Kom igång
+## Kör lokalt
 
-Kräver Node.js 20.19 eller senare (se `.nvmrc`).
+Kräver Node.js 24 (`.nvmrc`) och npm. Chrome behövs för UI-, axe- och Lighthouse-test.
 
-```bash
-npm install
-npm run dev       # utvecklingsserver på http://localhost:5173
-npm run build     # produktionsbygge till dist/
-npm run preview   # servera produktionsbygget på http://localhost:4173
-```
-
-Mät alltid prestanda mot **produktionsbygget** (`npm run preview` eller den publicerade sajten),
-aldrig mot utvecklingsservern.
-
-## Publicera på Render
-
-Fikabaren är en Single Page Application och publiceras som en **Render Static Site**:
-
-- **Build command:** `npm ci && npm run build`
-- **Publish directory:** `dist`
-- **Rewrite rule:** `/*` → `/index.html` (krävs för att direktlänkar som `/meny` ska fungera)
-
-En `render.yaml` med den nuvarande konfigurationen finns i roten. Ni kan använda den som
-Blueprint eller skapa tjänsterna manuellt i Render Dashboard. Kom ihåg att uppgiften kräver
-**två** tjänster: en för branchen `baseline` och en för `main`.
-
-## Projektstruktur
-
-```
-├── index.html            # HTML-mall
-├── public/               # statiska filer (bilder, skript, favicon)
-├── src/
-│   ├── components/       # återanvändbara komponenter
-│   ├── context/          # varukorgens state
-│   ├── data/             # produkter och recensioner
-│   ├── pages/            # en komponent per route
-│   ├── utils/            # formatering och rekommendationer
-│   ├── App.jsx
-│   ├── main.jsx
-│   └── index.css
-├── render.yaml
-└── vite.config.js
-```
-
-Bilderna är illustrationer genererade för kursen och får användas fritt inom uppgiften.
-
-## CI och Lighthouse
-
-GitHub Actions kör `.github/workflows/ci.yml` vid push och pull requests.
-Workflowet kan också startas manuellt under Actions på GitHub. Det installerar
-beroenden med `npm ci`, bygger med `npm run build` och kör Lighthouse CI.
-
-Lighthouse startar produktionsbygget med `npm run preview` på
-`http://127.0.0.1:4173` och gör fem mätningar per sida: `/`, `/meny` och
-`/kontakt` (totalt 15). Inställningarna finns i `lighthouserc.cjs`.
-Mätningarna använder Lighthouse standardprofil för mobil.
-
-Kör lokalt med Node.js 24 och Google Chrome installerat:
 ```bash
 npm ci
+npm run dev
 npm run build
-npm run lighthouse
-npm run reports
+npm run preview
 ```
 
-Sparade mätresultat, medianer och rapportstruktur finns i
-reports/README.md. Kör `npm run reports:update` för att
-uppdatera reports/summary.md och jämförelsen från de
-sparade underlagen.
+Bildvarianter och recensionssammanfattningar genereras före dev/build. Vite
+skapar minifierade, hashade resurser i `dist/`. Originalbilder och rådata är
+byggunderlag och kopieras inte till produktionen. Formulär och beställning är
+lokala demonstrationer utan backend som skickar mejl/order.
+
+## Tester och mätningar
+
+Kör `npm run build` före UI-/Lighthouse-test.
+
+```bash
+npm run test:monitoring
+npm run test:ui
+npm run lighthouse
+npm run reports
+npm run reports:update
+```
+
+Lighthouse mäter tre sidor fem gånger och kontrollerar medianer: Performance ≥ 80,
+Accessibility ≥ 95, LCP ≤ 2 500 ms, TBT ≤ 200 ms och CLS ≤ 0,1. Uppgiftens relativa
+mål utvärderas separat mot publicerad baseline.
+
+```bash
+npm run measure -- --url https://produktionsoptimering.onrender.com --label main-production --output reports/generated/main --mode both
+node scripts/audit-http.mjs --url https://produktionsoptimering.onrender.com --output reports/generated/http
+```
+
+Den fulla mätningen gör fem kalla och fem varma besök per sida. Även TTFB,
+överförda byte, requests, JavaScript-storlek, cacheandel och axe redovisas.
+Förladdningen använder samma mobilprofil som mätningen. Jämför samma cacheläge,
+Chrome-/Lighthouse-versioner och mätinställningar.
+
+## Render och CI/CD
+
+Två Render Static Sites byggs från `baseline` och `main`, med `dist` som
+publiceringskatalog och rewrite `/*` till `/index.html`. Konfigurationen finns
+i `render.yaml`. För manuellt skapade tjänster måste inställningarna även sparas
+i Render Dashboard; filen tillämpas inte automatiskt genom en vanlig Git-push.
+
+HTML använder `Cache-Control: no-cache`, hashade `/assets/*` använder
+`public, max-age=31536000, immutable` och `/version.json` använder `no-store`.
+Gzip/Brotli och CDN verifieras med faktiska HTTP-huvuden. Beräknade
+komprimeringsstorlekar per fil finns i `dist/build-sizes.json`.
+
+GitHub Actions bygger, testar och mäter vid PR/push. Efter godkänd byggkontroll
+på main väntar Production monitoring tills Render publicerat exakt samma commit
+via `version.json`, och mäter sedan de publicerade sajterna. Samma kontroller
+körs dagligen kl. 06:17 UTC och kan startas manuellt.
+
+Repository-variabler under Settings → Secrets and variables → Actions → Variables:
+
+| Namn | Värde |
+| --- | --- |
+| `BASELINE_URL` | `https://fikabaren-baseline-5998.onrender.com` |
+| `SITE_URL` | `https://produktionsoptimering.onrender.com` |
+
+Historik sparas som Actions-artifacts med körnings-id, försök och mättidpunkter:
+CI 14 dagar, monitoring 30 dagar. Spara relevanta artifacts före utgångsdatum.
+Felnotiser aktiveras i GitHubs personliga Actions-notisinställningar.
+
+## Inlämningsunderlag
+
+- [Optimeringar och PR:er](OPTIMIZATIONS.md)
+- [Versioner](CHANGELOG.md)
+- [AI-användning och korrigerat förslag](AI_USAGE.md)
+- [Mätmetod](reports/README.md)
+- [Medianer och gränser](reports/summary.md)
+- [Tidsatt demo-manus](reports/DEMO.md)
+
+Den publicerade efterjämförelsen färdigställs efter godkänd driftsättning.
+Demo kräver verklig medverkan från samtliga gruppmedlemmar enligt uppgiften.

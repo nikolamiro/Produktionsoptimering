@@ -1,0 +1,319 @@
+{
+  "schemaVersion": 1,
+  "label": "optimized-local",
+  "generatedAt": "2026-12-15T09:41:17.846Z",
+  "sourceCommit": null,
+  "toolingCommit": "037a3d3b38ec708d70cf254ab5b283720762bc75",
+  "workflowRun": null,
+  "measuredFrom": "2026-12-15T09:39:22.694Z",
+  "measuredTo": "2026-12-15T09:41:11.991Z",
+  "environment": {
+    "origin": "http://127.0.0.1:4173",
+    "lighthouseVersion": "13.8.0",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "formFactor": "mobile",
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "screenEmulation": {
+      "mobile": true,
+      "width": 412,
+      "height": 823,
+      "deviceScaleFactor": 1.75,
+      "disabled": false
+    }
+  },
+  "pages": [
+    {
+      "path": "/",
+      "runs": [
+        {
+          "filename": "lhr-1797327567980-61700.json",
+          "sha256": "6363990eae2cdcf080d2e1c777792c9aaa33d3cb065bb461b6b6bafaf8f461f4",
+          "url": "http://127.0.0.1:4173/",
+          "measuredAt": "2026-12-15T09:39:22.694Z",
+          "values": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 83,
+            "fcp": 759.088,
+            "lcp": 1813.632,
+            "cls": 0,
+            "tbt": 8
+          }
+        },
+        {
+          "filename": "lhr-1797327576315-982700.json",
+          "sha256": "df858e1f5e4f98b0c68fc9b9063a3eee693afb602b765c658957f8c4e0bea533",
+          "url": "http://127.0.0.1:4173/",
+          "measuredAt": "2026-12-15T09:39:31.130Z",
+          "values": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 83,
+            "fcp": 756.1683,
+            "lcp": 1809.25245,
+            "cls": 0,
+            "tbt": 7.5
+          }
+        },
+        {
+          "filename": "lhr-1797327584380-22800.json",
+          "sha256": "14eb95d5f8995e8bf4bd2ac7fe0ad6a1ae9acd0dbfb81c0ffdfc152de8e20f33",
+          "url": "http://127.0.0.1:4173/",
+          "measuredAt": "2026-12-15T09:39:39.041Z",
+          "values": {
+            "performance": 99,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 83,
+            "fcp": 756.3017,
+            "lcp": 1809.45255,
+            "cls": 0,
+            "tbt": 104.84915000000001
+          }
+        },
+        {
+          "filename": "lhr-1797327592518-597500.json",
+          "sha256": "9de213a6d51ba5a7b2ee03d4d50903813ebe66ef91cb44252e66d05a450408e8",
+          "url": "http://127.0.0.1:4173/",
+          "measuredAt": "2026-12-15T09:39:47.125Z",
+          "values": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 83,
+            "fcp": 755.7040999999999,
+            "lcp": 1808.55615,
+            "cls": 0,
+            "tbt": 62
+          }
+        },
+        {
+          "filename": "lhr-1797327600382-983700.json",
+          "sha256": "b5acfeb7a7cf2726df31cd74c720a3d1621bdc692650846f864af8326d756b40",
+          "url": "http://127.0.0.1:4173/",
+          "measuredAt": "2026-12-15T09:39:55.211Z",
+          "values": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 83,
+            "fcp": 755.2322999999999,
+            "lcp": 1807.84845,
+            "cls": 0,
+            "tbt": 9
+          }
+        }
+      ],
+      "medians": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 83,
+        "fcp": 756.1683,
+        "lcp": 1809.25245,
+        "cls": 0,
+        "tbt": 9
+      }
+    },
+    {
+      "path": "/meny",
+      "runs": [
+        {
+          "filename": "lhr-1797327608215-695500.json",
+          "sha256": "e3b1974cb9bf458a1f1cb74c6b94b0a470e95734641b7136ed2991897ee3cdbf",
+          "url": "http://127.0.0.1:4173/meny",
+          "measuredAt": "2026-12-15T09:40:03.079Z",
+          "values": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 83,
+            "fcp": 756.4779000000001,
+            "lcp": 1508.0973750000003,
+            "cls": 0,
+            "tbt": 9.5
+          }
+        },
+        {
+          "filename": "lhr-1797327616364-427800.json",
+          "sha256": "a699831f875d75d3a22f91b3f82cee5d7e2d5b545eaaad00ef08742232bb44a5",
+          "url": "http://127.0.0.1:4173/meny",
+          "measuredAt": "2026-12-15T09:40:11.036Z",
+          "values": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 83,
+            "fcp": 756.4672,
+            "lcp": 1508.084,
+            "cls": 0,
+            "tbt": 3.5
+          }
+        },
+        {
+          "filename": "lhr-1797327624231-349200.json",
+          "sha256": "e7070e4a864c99e5008cb0c3672290bc99dd77f91535ff83183645f476e8cecf",
+          "url": "http://127.0.0.1:4173/meny",
+          "measuredAt": "2026-12-15T09:40:19.082Z",
+          "values": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 83,
+            "fcp": 756.7031999999999,
+            "lcp": 1508.379,
+            "cls": 0,
+            "tbt": 6
+          }
+        },
+        {
+          "filename": "lhr-1797327631885-171300.json",
+          "sha256": "a6700353e7e7c4e8d6b53a588a8c0823190e3aa76f285b9f22c19ab790c9e576",
+          "url": "http://127.0.0.1:4173/meny",
+          "measuredAt": "2026-12-15T09:40:26.972Z",
+          "values": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 83,
+            "fcp": 757.0732,
+            "lcp": 1508.8415,
+            "cls": 0,
+            "tbt": 3
+          }
+        },
+        {
+          "filename": "lhr-1797327639425-467000.json",
+          "sha256": "f5d643675a35f2fb3bcf2858a2e9ca5df1ddb688a7aaf2b752cc67648865443a",
+          "url": "http://127.0.0.1:4173/meny",
+          "measuredAt": "2026-12-15T09:40:34.496Z",
+          "values": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 83,
+            "fcp": 755.8638000000001,
+            "lcp": 1507.32975,
+            "cls": 0,
+            "tbt": 4
+          }
+        }
+      ],
+      "medians": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 83,
+        "fcp": 756.4779000000001,
+        "lcp": 1508.0973750000003,
+        "cls": 0,
+        "tbt": 4
+      }
+    },
+    {
+      "path": "/kontakt",
+      "runs": [
+        {
+          "filename": "lhr-1797327647003-223100.json",
+          "sha256": "a32fd19d6350e70d7c10e9e99970ed21ce41186ec279d39079b8d66e284e83b9",
+          "url": "http://127.0.0.1:4173/kontakt",
+          "measuredAt": "2026-12-15T09:40:42.044Z",
+          "values": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 92,
+            "fcp": 753.616,
+            "lcp": 753.616,
+            "cls": 0,
+            "tbt": 39
+          }
+        },
+        {
+          "filename": "lhr-1797327654651-747400.json",
+          "sha256": "4074cf990151a67e72315148bf817857b1d6db23e784a041109c926010d6e817",
+          "url": "http://127.0.0.1:4173/kontakt",
+          "measuredAt": "2026-12-15T09:40:49.688Z",
+          "values": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 92,
+            "fcp": 753.7189000000001,
+            "lcp": 753.7189000000001,
+            "cls": 0,
+            "tbt": 0
+          }
+        },
+        {
+          "filename": "lhr-1797327661913-407700.json",
+          "sha256": "af33edd3d9debbd993b33da036f8bf69238153a841da7071913d3ed7c9e4a311",
+          "url": "http://127.0.0.1:4173/kontakt",
+          "measuredAt": "2026-12-15T09:40:57.242Z",
+          "values": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 92,
+            "fcp": 754.0715,
+            "lcp": 754.0715,
+            "cls": 0,
+            "tbt": 0
+          }
+        },
+        {
+          "filename": "lhr-1797327669360-408900.json",
+          "sha256": "b4df08aa9ba248759b67c3091b8b71ab56cf8f0444baa632ee1c670b7fec185d",
+          "url": "http://127.0.0.1:4173/kontakt",
+          "measuredAt": "2026-12-15T09:41:04.526Z",
+          "values": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 92,
+            "fcp": 753.4765,
+            "lcp": 753.4765,
+            "cls": 0,
+            "tbt": 50.261750000000006
+          }
+        },
+        {
+          "filename": "lhr-1797327676706-181900.json",
+          "sha256": "ca963c0172c7432935ee86928e5a74defad0a7445d646933f6ad924f1d5af7f9",
+          "url": "http://127.0.0.1:4173/kontakt",
+          "measuredAt": "2026-12-15T09:41:11.991Z",
+          "values": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 92,
+            "fcp": 753.1811,
+            "lcp": 753.1811,
+            "cls": 0,
+            "tbt": 32.40944999999999
+          }
+        }
+      ],
+      "medians": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 92,
+        "fcp": 753.616,
+        "lcp": 753.616,
+        "cls": 0,
+        "tbt": 32.40944999999999
+      }
+    }
+  ]
+}
