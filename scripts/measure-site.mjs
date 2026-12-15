@@ -46,11 +46,11 @@ for (const mode of modes) {
     try {
       // Vid varmt cacheläge återanvänds samma Chrome-profil efter en omätt förladdning.
       if (mode === 'warm') {
-        const browser = await chromium.connectOverCDP(`http://127.0.0.1:${chrome.port}`)
-        const page = await browser.contexts()[0].newPage()
-        await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 }).catch(async () => page.waitForLoadState('domcontentloaded'))
-        await page.close()
-        await browser.close()
+        const prime = await lighthouse(url, {
+          port: chrome.port, output: 'json', logLevel: 'error', formFactor: 'mobile',
+          throttlingMethod: 'simulate', disableStorageReset: false, maxWaitForLoad: 45000,
+        })
+        if (prime.lhr.runtimeError) throw new Error(prime.lhr.runtimeError.message)
       }
       for (let run = 1; run <= runCount; run++) {
         console.log(`${values.label} ${mode} ${route} ${run}/${runCount}`)
@@ -112,6 +112,7 @@ for (const mode of modes) {
     const d = page.deliveryMedians
     markdown += `| ${page.path} | ${d.ttfb.toFixed(2)} | ${d.transferBytes} | ${d.requests} | ${d.javascriptBytes} | ${d.javascriptTransferBytes} | ${(d.cacheShare * 100).toFixed(2)}% | ${page.axeViolations} | ${page.axeSerious} |\n`
   }
+  if (sourceCommit && await publishedCommit() !== sourceCommit) throw new Error('Deployment changed during measurement; rerun the series')
   await writeFile(output + '/summary.json', JSON.stringify(summary, null, 2))
   await writeFile(output + '/summary.md', markdown)
   await writeFile(output + '/axe.json', JSON.stringify(axeResults, null, 2))
