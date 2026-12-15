@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&display=block');
 
 :root {
   --brown: #6b4226;
@@ -26,7 +25,7 @@ body {
 }
 
 body {
-  font-family: 'Lato', 'Open Sans', sans-serif;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
   background: var(--cream);
   color: var(--text);
   line-height: 1.6;
@@ -44,7 +43,7 @@ h5,
 .page-title,
 .card-title,
 .footer-title {
-  font-family: 'Playfair Display', serif;
+  font-family: Georgia, 'Times New Roman', serif;
   color: var(--brown);
 }
 
@@ -183,7 +182,7 @@ h5 {
 }
 
 .hero-title {
-  font-family: 'Pacifico', cursive;
+  font-family: Georgia, 'Times New Roman', serif;
   font-size: clamp(2.5rem, 7vw, 5rem);
   color: var(--white);
   line-height: 1.2;

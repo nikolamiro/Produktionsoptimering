@@ -33,6 +33,8 @@ export default function Contact() {
           <p><b>Telefon:</b> 012-345 67 89</p>
           <p><b>E-post:</b> hej@fikabaren.se</p>
           <iframe
+            title="Karta över Fikabarens område"
+            loading="lazy"
             className="map"
             src="https://www.google.com/maps?q=Stortorget%20Stockholm&output=embed"
           />
