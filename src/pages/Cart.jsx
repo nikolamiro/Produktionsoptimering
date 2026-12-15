@@ -12,7 +12,7 @@ export default function Cart() {
   if (ordered) {
     return (
       <div className="page">
-        <div className="page-title">Tack för din beställning!</div>
+        <h1 className="page-title">Tack för din beställning!</h1>
         <p>Din fika är redo att hämtas i kassan om ca 10 minuter.</p>
         <Link to="/">Till startsidan</Link>
       </div>
@@ -21,7 +21,7 @@ export default function Cart() {
 
   return (
     <div className="page">
-      <div className="page-title">Varukorg</div>
+      <h1 className="page-title">Varukorg</h1>
       {items.length === 0 ? (
         <p>
           Varukorgen är tom. <Link to="/meny">Till menyn</Link>
@@ -34,19 +34,19 @@ export default function Cart() {
                 <Image src={product.image} alt={product.name} className="cart-img" />
                 <div className="cart-name">{product.name}</div>
                 <div className="qty">
-                  <div className="btn btn-icon" onClick={() => setQty(id, qty - 1)}><Icon name="Minus" size={16} /></div>
+                  <button className="btn btn-icon" aria-label={`Minska antal ${product.name}`} onClick={() => setQty(id, qty - 1)}><Icon name="Minus" size={16} /></button>
                   <span>{qty}</span>
-                  <div className="btn btn-icon" onClick={() => setQty(id, qty + 1)}><Icon name="Plus" size={16} /></div>
+                  <button className="btn btn-icon" aria-label={`Öka antal ${product.name}`} onClick={() => setQty(id, qty + 1)}><Icon name="Plus" size={16} /></button>
                 </div>
                 <div className="price">{formatPrice(qty * product.price)}</div>
-                <div className="remove" onClick={() => remove(id)}><Icon name="Trash2" size={18} /></div>
+                <button className="remove" aria-label={`Ta bort ${product.name}`} onClick={() => remove(id)}><Icon name="Trash2" size={18} /></button>
               </div>
             ))}
           </div>
           <div className="cart-total">
             Totalt: <span className="price big">{formatPrice(total)}</span>
           </div>
-          <div className="btn btn-primary" onClick={() => { clear(); setOrdered(true) }}>Beställ för upphämtning</div>
+          <button className="btn btn-primary" onClick={() => { clear(); setOrdered(true) }}>Beställ för upphämtning</button>
         </>
       )}
     </div>

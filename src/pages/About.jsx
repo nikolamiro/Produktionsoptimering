@@ -14,7 +14,7 @@ const years = ['2019', '2020', '2021', '2022', '2023', '2024', '2025']
 export default function About() {
   return (
     <div className="page">
-      <div className="page-title">Om Fikabaren</div>
+      <h1 className="page-title">Om Fikabaren</h1>
       <Image src="/images/about/interior.png" alt="Sittplatser och bageridisk hos Fikabaren" className="about-hero" />
 
       <div className="about-text">
@@ -28,10 +28,12 @@ export default function About() {
         </p>
       </div>
 
-      <h3>Fikabaren i siffror</h3>
+      <h2>Fikabaren i siffror</h2>
       <div className="charts">
         <div className="chart">
           <Bar
+            role="img"
+            aria-label="Bakade kanelbullar i tusental, 2019 till 2025: 42, 38, 51, 64, 71, 80 och 92."
             data={{
               labels: years,
               datasets: [{ label: 'Bakade kanelbullar (tusental)', data: [42, 38, 51, 64, 71, 80, 92], backgroundColor: '#c7a17a' }],
@@ -40,6 +42,8 @@ export default function About() {
         </div>
         <div className="chart">
           <Line
+            role="img"
+            aria-label="Koppar kaffe per dag, 2019 till 2025: 180, 120, 210, 260, 300, 320 och 355."
             data={{
               labels: years,
               datasets: [{ label: 'Koppar kaffe per dag', data: [180, 120, 210, 260, 300, 320, 355], borderColor: '#6b4226' }],
@@ -48,7 +52,7 @@ export default function About() {
         </div>
       </div>
 
-      <h3>Vi som jobbar här</h3>
+      <h2>Vi som jobbar här</h2>
       <div className="team">
         {team.map((m) => (
           <div key={m.name} className="team-member">

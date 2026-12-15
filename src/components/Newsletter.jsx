@@ -6,19 +6,23 @@ export default function Newsletter() {
 
   return (
     <div className="newsletter">
-      <h4>Få veckans bakverk i inkorgen</h4>
+      <h2>Få veckans bakverk i inkorgen</h2>
       {done ? (
-        <p>Tack! Vi hör av oss snart.</p>
+        <p role="status">Tack! Vi hör av oss snart.</p>
       ) : (
-        <div className="newsletter-form">
+        <form className="newsletter-form" onSubmit={event => { event.preventDefault(); setDone(true) }}>
+          <label className="sr-only" htmlFor="newsletter-email">E-postadress för nyhetsbrev</label>
           <input
-            tabIndex={1}
+            id="newsletter-email"
+            type="email"
+            autoComplete="email"
+            required
             placeholder="Din e-postadress"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
-          <div className="btn btn-primary" onClick={() => email && setDone(true)}>Prenumerera</div>
-        </div>
+          <button type="submit" className="btn btn-primary">Prenumerera</button>
+        </form>
       )}
     </div>
   )

@@ -21,9 +21,10 @@ export default function App() {
 
   return (
     <div className="app">
+      <a className="skip-link" href="#main-content">Hoppa till innehållet</a>
       <PromoBanner />
       <Header />
-      <div className="content">
+      <main className="content" id="main-content" tabIndex={-1}>
         <Suspense fallback={<p role="status">Laddar sidan…</p>}>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -35,7 +36,7 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
         </Suspense>
-      </div>
+      </main>
       <Footer />
       <CookieBanner />
     </div>

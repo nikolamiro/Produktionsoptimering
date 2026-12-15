@@ -8,24 +8,28 @@ export default function Contact() {
 
   return (
     <div className="page">
-      <div className="page-title">Kontakta oss</div>
+      <h1 className="page-title">Kontakta oss</h1>
       <div className="contact">
         <div>
           <p>Vill du beställa tårta, boka lokalen eller bara säga hej? Fyll i formuläret så svarar vi inom ett dygn.</p>
           {sent ? (
-            <div className="success">Tack för ditt meddelande, {form.name}! Vi återkommer snart.</div>
+            <div className="success" role="status">Tack för ditt meddelande, {form.name}! Vi återkommer snart.</div>
           ) : (
-            <div className="form">
-              <input id="field" placeholder="Namn" value={form.name} onChange={update('name')} />
-              <input id="field" placeholder="E-post" value={form.email} onChange={update('email')} />
-              <select value={form.subject} onChange={update('subject')}>
+            <form className="form" onSubmit={event => { event.preventDefault(); setSent(true) }}>
+              <label htmlFor="contact-name">Namn</label>
+              <input id="contact-name" name="name" autoComplete="name" required value={form.name} onChange={update('name')} />
+              <label htmlFor="contact-email">E-post</label>
+              <input id="contact-email" name="email" type="email" autoComplete="email" required value={form.email} onChange={update('email')} />
+              <label htmlFor="contact-subject">Ämne</label>
+              <select id="contact-subject" value={form.subject} onChange={update('subject')}>
                 <option value="bestallning">Tårtbeställning</option>
                 <option value="bokning">Boka lokalen</option>
                 <option value="ovrigt">Övrigt</option>
               </select>
-              <textarea placeholder="Meddelande" rows={6} value={form.message} onChange={update('message')} />
-              <div className="btn btn-primary" onClick={() => form.name && form.email && setSent(true)}>Skicka</div>
-            </div>
+              <label htmlFor="contact-message">Meddelande</label>
+              <textarea id="contact-message" required rows={6} value={form.message} onChange={update('message')} />
+              <button type="submit" className="btn btn-primary">Skicka</button>
+            </form>
           )}
         </div>
         <div>
