@@ -1,0 +1,141 @@
+{
+  "measuredAt": "2026-12-15T09:57:19.503Z",
+  "rows": [
+    {
+      "url": "http://127.0.0.1:4180",
+      "requestedEncoding": "gzip",
+      "status": 200,
+      "headers": {
+        "cache-control": "no-cache",
+        "content-encoding": "gzip",
+        "content-length": "447",
+        "vary": "Accept-Encoding",
+        "server": null,
+        "cf-cache-status": null,
+        "age": null,
+        "via": null,
+        "x-render-origin-server": null,
+        "etag": null
+      }
+    },
+    {
+      "url": "http://127.0.0.1:4180",
+      "requestedEncoding": "br",
+      "status": 200,
+      "headers": {
+        "cache-control": "no-cache",
+        "content-encoding": "br",
+        "content-length": "312",
+        "vary": "Accept-Encoding",
+        "server": null,
+        "cf-cache-status": null,
+        "age": null,
+        "via": null,
+        "x-render-origin-server": null,
+        "etag": null
+      }
+    },
+    {
+      "url": "http://127.0.0.1:4180/assets/index-DilRUwcn.js",
+      "requestedEncoding": "gzip",
+      "status": 200,
+      "headers": {
+        "cache-control": "public, max-age=31536000, immutable",
+        "content-encoding": "gzip",
+        "content-length": "88930",
+        "vary": "Accept-Encoding",
+        "server": null,
+        "cf-cache-status": null,
+        "age": null,
+        "via": null,
+        "x-render-origin-server": null,
+        "etag": null
+      }
+    },
+    {
+      "url": "http://127.0.0.1:4180/assets/index-DilRUwcn.js",
+      "requestedEncoding": "br",
+      "status": 200,
+      "headers": {
+        "cache-control": "public, max-age=31536000, immutable",
+        "content-encoding": "br",
+        "content-length": "77112",
+        "vary": "Accept-Encoding",
+        "server": null,
+        "cf-cache-status": null,
+        "age": null,
+        "via": null,
+        "x-render-origin-server": null,
+        "etag": null
+      }
+    },
+    {
+      "url": "http://127.0.0.1:4180/assets/jsx-runtime-DyZJNswf.js",
+      "requestedEncoding": "gzip",
+      "status": 200,
+      "headers": {
+        "cache-control": "public, max-age=31536000, immutable",
+        "content-encoding": "gzip",
+        "content-length": "3328",
+        "vary": "Accept-Encoding",
+        "server": null,
+        "cf-cache-status": null,
+        "age": null,
+        "via": null,
+        "x-render-origin-server": null,
+        "etag": null
+      }
+    },
+    {
+      "url": "http://127.0.0.1:4180/assets/jsx-runtime-DyZJNswf.js",
+      "requestedEncoding": "br",
+      "status": 200,
+      "headers": {
+        "cache-control": "public, max-age=31536000, immutable",
+        "content-encoding": "br",
+        "content-length": "2987",
+        "vary": "Accept-Encoding",
+        "server": null,
+        "cf-cache-status": null,
+        "age": null,
+        "via": null,
+        "x-render-origin-server": null,
+        "etag": null
+      }
+    },
+    {
+      "url": "http://127.0.0.1:4180/assets/index-C786vFt-.css",
+      "requestedEncoding": "gzip",
+      "status": 200,
+      "headers": {
+        "cache-control": "public, max-age=31536000, immutable",
+        "content-encoding": "gzip",
+        "content-length": "2639",
+        "vary": "Accept-Encoding",
+        "server": null,
+        "cf-cache-status": null,
+        "age": null,
+        "via": null,
+        "x-render-origin-server": null,
+        "etag": null
+      }
+    },
+    {
+      "url": "http://127.0.0.1:4180/assets/index-C786vFt-.css",
+      "requestedEncoding": "br",
+      "status": 200,
+      "headers": {
+        "cache-control": "public, max-age=31536000, immutable",
+        "content-encoding": "br",
+        "content-length": "2256",
+        "vary": "Accept-Encoding",
+        "server": null,
+        "cf-cache-status": null,
+        "age": null,
+        "via": null,
+        "x-render-origin-server": null,
+        "etag": null
+      }
+    }
+  ]
+}
