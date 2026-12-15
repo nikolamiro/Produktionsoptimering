@@ -5,6 +5,7 @@ import test from 'node:test'
 import { checkSite } from './check-site.mjs'
 import { median, summarize, metrics } from './summarize-lighthouse.mjs'
 import { compare } from './compare-lighthouse.mjs'
+import { validateSummary, getBudgetResult, renderOverview, renderRuns } from './update-report.mjs'
 
 test('median works with odd and even numbers of measurements', () => {
   const values = [10, 2, 100, 4, 6]
@@ -21,6 +22,7 @@ test('median rejects empty lists and invalid measurements', () => {
 
 
 function makeReports() {
+  // Skapa små exempelrapporter så att beräkningarna kan testas utan Chrome.
   const reports = []
   const paths = ['/', '/meny', '/kontakt']
 
@@ -113,10 +115,55 @@ test('comparison handles zero baselines and rejects different profiles', () => {
   assert.throws(() => compare(baseline, optimized), /settings differ/)
 })
 
+test('saved report validation rejects changed medians and missing measurements', () => {
+  const summary = summarize(makeReports())
+  summary.schemaVersion = 1
+  validateSummary(summary)
+
+  summary.pages[0].medians.lcp = 999
+  assert.throws(() => validateSummary(summary), /saved median/)
+  summary.pages[0].medians.lcp = 3
+
+  summary.pages[0].runs.pop()
+  assert.throws(() => validateSummary(summary), /expected 5/)
+  assert.throws(() => validateSummary(null), /Expected a Lighthouse summary/)
+})
+
+test('budget results include the boundary and distinguish scores from timings', () => {
+  assert.equal(getBudgetResult('performance', 80).result, 'Godkänd')
+  assert.equal(getBudgetResult('performance', 79).result, 'Ej godkänd')
+  assert.equal(getBudgetResult('lcp', 2500).result, 'Godkänd')
+  assert.equal(getBudgetResult('lcp', 2501).result, 'Ej godkänd')
+  assert.equal(getBudgetResult('cls', 0.1).result, 'Godkänd')
+  assert.equal(getBudgetResult('cls', 0.11).result, 'Ej godkänd')
+  assert.equal(getBudgetResult('tbt', 200).result, 'Godkänd')
+  assert.equal(getBudgetResult('tbt', 201).result, 'Ej godkänd')
+  assert.equal(getBudgetResult('seo', 70).result, 'Ingen gräns')
+})
+
+test('overview distinguishes missing after measurements from a completed comparison', () => {
+  const baseline = summarize(makeReports())
+  const withoutAfter = renderOverview(baseline, null)
+  assert.ok(withoutAfter.includes('Eftermätning saknas'))
+  assert.ok(!withoutAfter.includes('## Efter optimering'))
+
+  const optimized = summarize(makeReports())
+  const withAfter = renderOverview(baseline, optimized)
+  assert.ok(withAfter.includes('## Efter optimering'))
+  assert.ok(withAfter.includes('[jämförelsen](comparison.md)'))
+})
+
+test('per-run table includes each measurement before the median', () => {
+  const summary = summarize(makeReports())
+  const markdown = renderRuns(summary)
+  assert.ok(markdown.includes('| / | LCP ms | 1.00 | 2.00 | 3.00 | 4.00 | 5.00 | 3.00 |'))
+})
+
 test('site checks detect HTTP errors, incorrect HTML and timeouts', async t => {
   let behavior = 'ok'
 
   const server = createServer((request, response) => {
+    // Låt testservern ge olika svar för att prova hur övervakningen hanterar fel.
     if (behavior === 'timeout') {
       return
     }
@@ -136,6 +183,7 @@ test('site checks detect HTTP errors, incorrect HTML and timeouts', async t => {
   server.listen(0, '127.0.0.1')
   await once(server, 'listening')
   t.after(() => {
+    // Stäng även anslutningar som testet med timeout har lämnat öppna.
     server.closeAllConnections()
     server.close()
   })

@@ -2,7 +2,8 @@ module.exports = {
   ci: {
     collect: {
       startServerCommand: 'npm run preview -- --host 127.0.0.1 --port 4173 --strictPort',
-      startServerReadyPattern: 'Local:',
+      // Vites färgkoder kan ligga mellan ordet Local och kolon.
+      startServerReadyPattern: 'Local',
       startServerReadyTimeout: 30000,
       url: [
         'http://127.0.0.1:4173/',

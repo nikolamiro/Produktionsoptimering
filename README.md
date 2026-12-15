@@ -82,3 +82,8 @@ npm run build
 npm run lighthouse
 npm run reports
 ```
+
+Sparade mätresultat, medianer och rapportstruktur finns i
+reports/README.md. Kör `npm run reports:update` för att
+uppdatera reports/summary.md och jämförelsen från de
+sparade underlagen.

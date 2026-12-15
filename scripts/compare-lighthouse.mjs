@@ -6,6 +6,7 @@ import { metrics, formatValue } from './summarize-lighthouse.mjs'
 
 export function compare(baseline, optimized) {
 
+  // Sajterna har olika adresser, men övriga mätinställningar måste vara lika.
   const baselineSettings = Object.assign({}, baseline.environment)
   const optimizedSettings = Object.assign({}, optimized.environment)
   delete baselineSettings.origin
@@ -20,6 +21,7 @@ export function compare(baseline, optimized) {
 
   const rows = []
   for (const before of baseline.pages) {
+    // Jämför samma sida före och efter optimeringen.
     const after = optimized.pages.find(page => page.path === before.path)
     if (!after || before.runs.length !== after.runs.length) {
       throw new Error(`Missing route or different run count: ${before.path}`)
@@ -34,11 +36,14 @@ export function compare(baseline, optimized) {
         throw new Error(`Invalid ${key} for ${before.path}`)
       }
 
+      // En negativ skillnad betyder att värdet har minskat efter optimeringen.
       const difference = afterValue - beforeValue
       let improvementPercent = null
 
      
+      // Undvik division med noll när procentuell förbättring beräknas.
       if (beforeValue !== 0) {
+        // Högre poäng är bättre, medan lägre tider och CLS är bättre.
         if (metric.higherIsBetter) {
           improvementPercent = ((afterValue - beforeValue) / beforeValue) * 100
         } else {
@@ -61,24 +66,8 @@ export function compare(baseline, optimized) {
   return rows
 }
 
-async function main() {
-  const argumentsResult = parseArgs({
-    options: {
-      baseline: { type: 'string' },
-      optimized: { type: 'string' },
-      output: { type: 'string', default: 'reports/generated/comparison.md' },
-    },
-  })
-  const options = argumentsResult.values
-
-  if (!options.baseline || !options.optimized) {
-    throw new Error('Pass --baseline and --optimized summary.json paths')
-  }
-
-  const baselineFile = await readFile(options.baseline, 'utf8')
-  const optimizedFile = await readFile(options.optimized, 'utf8')
-  const baseline = JSON.parse(baselineFile)
-  const optimized = JSON.parse(optimizedFile)
+export function renderComparison(baseline, optimized) {
+  // Samma tabell används av jämförelsekommandot och den sparade rapporten.
   const rows = compare(baseline, optimized)
 
   const lines = [
@@ -106,12 +95,34 @@ async function main() {
   }
   lines.push('')
 
-  const markdown = lines.join('\n')
+  return lines.join('\n')
+}
+
+async function main() {
+  const argumentsResult = parseArgs({
+    options: {
+      baseline: { type: 'string' },
+      optimized: { type: 'string' },
+      output: { type: 'string', default: 'reports/generated/comparison.md' },
+    },
+  })
+  const options = argumentsResult.values
+
+  if (!options.baseline || !options.optimized) {
+    throw new Error('Pass --baseline and --optimized summary.json paths')
+  }
+
+  const baselineFile = await readFile(options.baseline, 'utf8')
+  const optimizedFile = await readFile(options.optimized, 'utf8')
+  const baseline = JSON.parse(baselineFile)
+  const optimized = JSON.parse(optimizedFile)
+  const markdown = renderComparison(baseline, optimized)
   await mkdir(dirname(options.output), { recursive: true })
   await writeFile(options.output, markdown)
   console.log(markdown)
 }
 
+// Kör bara kommandot direkt; importer ska inte skriva rapportfiler.
 if (process.argv[1]) {
   const scriptUrl = pathToFileURL(resolve(process.argv[1])).href
   if (import.meta.url === scriptUrl) {

@@ -6,6 +6,7 @@ import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
 import config from '../lighthouserc.cjs'
 
+// Kopplar rapportens namn till rätt kategori eller mätvärde i Lighthouse-filen.
 export const metrics = {
   performance: { title: 'Performance', unit: 'poäng', category: 'performance', higherIsBetter: true },
   accessibility: { title: 'Accessibility', unit: 'poäng', category: 'accessibility', higherIsBetter: true },
@@ -27,14 +28,16 @@ export function median(values) {
     }
   }
 
-  // Sort a copy so the original measurements keep their order.
+  // Sortera en kopia så att de ursprungliga mätvärdena behåller sin ordning.
   const sortedValues = values.slice()
   sortedValues.sort((a, b) => a - b)
   const middle = Math.floor(sortedValues.length / 2)
 
   if (sortedValues.length % 2 === 1) {
+    // Vid fem mätningar är det tredje värdet medianen.
     return sortedValues[middle]
   }
+  // Vid ett jämnt antal värden används medelvärdet av de två i mitten.
   return (sortedValues[middle - 1] + sortedValues[middle]) / 2
 }
 
@@ -43,6 +46,7 @@ export function summarize(reports, options = {}) {
   const pages = []
 
   for (const url of config.ci.collect.url) {
+    // Samla körningarna per sida så att olika sidor inte får en gemensam median.
     pages.push({
       path: new URL(url).pathname,
       runs: [],
@@ -82,6 +86,7 @@ export function summarize(reports, options = {}) {
       screenEmulation: report.configSettings.screenEmulation,
     }
 
+    // Resultat från olika mätmiljöer ska inte blandas i samma mätserie.
     if (environment && JSON.stringify(settings) !== JSON.stringify(environment)) {
       throw new Error('Reports mix different origins, versions or measurement settings')
     }
@@ -103,6 +108,7 @@ export function summarize(reports, options = {}) {
       }
 
       
+      // Lighthouse ger kategoripoäng mellan 0 och 1. Rapporten visar 0 till 100.
       if (metric.category) {
         value = value * 100
       }
@@ -123,6 +129,7 @@ export function summarize(reports, options = {}) {
       throw new Error(`${page.path}: expected ${expectedRuns} runs, found ${page.runs.length}`)
     }
 
+    // Beräkna en egen median för varje mätvärde på den här sidan.
     for (const key of Object.keys(metrics)) {
       const measurements = []
       for (const run of page.runs) {
@@ -139,6 +146,7 @@ export function summarize(reports, options = {}) {
 }
 
 export function formatValue(key, value) {
+  // CLS behöver fler decimaler eftersom värdet ofta ligger nära noll.
   if (key === 'cls') {
     return value.toFixed(4)
   }
@@ -204,11 +212,13 @@ async function main() {
   const reports = []
 
   for (const filename of filenames) {
+    // Hoppa över HTML-filer och andra JSON-filer som inte är rårapporter.
     if (!/^lhr-.*\.json$/.test(filename)) {
       continue
     }
 
     const data = await readFile(join(options.input, filename))
+    // Kontrollsumman kan senare användas för att identifiera originalfilen.
     const hash = createHash('sha256').update(data).digest('hex')
     reports.push({
       filename: filename,
@@ -230,6 +240,7 @@ async function main() {
   try {
     toolingCommit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()
   } catch {
+    // Nedladdade rapporter kan sammanställas även utanför ett Git-repo.
     toolingCommit = null
   }
 
@@ -263,6 +274,7 @@ async function main() {
   console.log(markdown)
 }
 
+// Importer ska kunna använda funktionerna utan att starta rapportkommandot.
 if (process.argv[1]) {
   const scriptUrl = pathToFileURL(resolve(process.argv[1])).href
   if (import.meta.url === scriptUrl) {

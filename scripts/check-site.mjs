@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url'
 import config from '../lighthouserc.cjs'
 
 export async function checkSite(baseUrl, options = {}) {
+  // Avbryt en sidkontroll om servern inte svarar inom 15 sekunder.
   const timeoutMs = options.timeoutMs ?? 15000
   const base = new URL(baseUrl)
 
@@ -17,6 +18,7 @@ export async function checkSite(baseUrl, options = {}) {
   const results = []
 
   for (const localUrl of config.ci.collect.url) {
+    // Använd samma sidvägar som i Lighthouse, men på den publicerade sajten.
     const pagePath = new URL(localUrl).pathname
     const url = new URL(pagePath, base).href
     const startTime = performance.now()
@@ -27,6 +29,7 @@ export async function checkSite(baseUrl, options = {}) {
       })
       const contentType = response.headers.get('content-type') || ''
       const html = await response.text()
+      // HTTP 200 räcker inte: svaret ska också innehålla appens HTML.
       const statusIsOk = response.status === 200
       const isHtml = contentType.includes('text/html')
       const hasRoot = /id=["']root["']/.test(html)
@@ -46,6 +49,7 @@ export async function checkSite(baseUrl, options = {}) {
       }
       results.push(pageResult)
     } catch (error) {
+      // Spara felet och fortsätt med nästa sida så att alla sidor kontrolleras.
       results.push({
         url: url,
         ok: false,
@@ -81,6 +85,7 @@ async function main() {
   await mkdir(outputFolder, { recursive: true })
 
   const json = JSON.stringify(result, null, 2) + '\n'
+  // JSON används som underlag och Markdown ger en läsbar rapport.
   await writeFile(join(outputFolder, 'availability.json'), json)
 
   const lines = [
@@ -113,16 +118,19 @@ async function main() {
   await writeFile(join(outputFolder, 'availability.md'), markdown)
 
   if (process.env.GITHUB_STEP_SUMMARY) {
+    // Visa rapporten direkt på sammanfattningssidan för Actions-körningen.
     await writeFile(process.env.GITHUB_STEP_SUMMARY, markdown, { flag: 'a' })
   }
 
   console.log(markdown)
   if (!result.ok) {
+    // Felkoden gör att GitHub Actions markerar jobbet som misslyckat.
     process.exitCode = 1
   }
 }
 
 
+// Starta bara kommandot när filen körs direkt, inte när tester importerar den.
 if (process.argv[1]) {
   const scriptUrl = pathToFileURL(resolve(process.argv[1])).href
   if (import.meta.url === scriptUrl) {

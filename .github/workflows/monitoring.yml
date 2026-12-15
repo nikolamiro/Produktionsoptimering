@@ -2,7 +2,7 @@ name: Production monitoring
 
 on:
   schedule:
-    # 06:17 UTC daily (07:17 CET / 08:17 CEST).
+    # 06:17 UTC 
     - cron: '17 6 * * *'
   workflow_dispatch:
 

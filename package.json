@@ -11,6 +11,7 @@
     "monitor": "node scripts/check-site.mjs",
     "reports": "node scripts/summarize-lighthouse.mjs",
     "reports:compare": "node scripts/compare-lighthouse.mjs",
+    "reports:update": "node scripts/update-report.mjs",
     "test:monitoring": "node --test scripts/monitoring.test.mjs"
   },
   "engines": {
@@ -28,8 +29,11 @@
     "react-router-dom": "^7.18.6"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@lhci/cli": "0.17.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "playwright-core": "1.66.0",
+    "sharp": "0.35.6",
     "vite": "^8.3.8"
   }
 }
