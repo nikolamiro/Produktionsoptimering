@@ -164,6 +164,8 @@ h5 {
 
 /* ---------- Hero ---------- */
 .hero {
+  position: relative;
+  isolation: isolate;
   min-height: 85vh;
   background-size: cover;
   background-position: center;
@@ -174,6 +176,8 @@ h5 {
 }
 
 .hero-overlay {
+  position: relative;
+  background: rgba(30, 18, 12, 0.72);
   padding: 2rem;
   max-width: 720px;
 }
@@ -281,6 +285,7 @@ h5 {
 
 .card-img {
   width: 100%;
+  height: auto;
   display: block;
 }
 
@@ -330,6 +335,7 @@ h5 {
 
 .split-img {
   width: 100%;
+  height: auto;
   border-radius: 16px;
 }
 
@@ -341,6 +347,7 @@ h5 {
 
 .gallery img {
   width: 100%;
+  height: auto;
   display: block;
   border-radius: 8px;
 }
@@ -457,6 +464,7 @@ textarea {
 
 .product-img {
   width: 100%;
+  height: auto;
   border-radius: 16px;
 }
 
@@ -472,6 +480,7 @@ textarea {
 /* ---------- About ---------- */
 .about-hero {
   width: 100%;
+  height: auto;
   border-radius: 16px;
   margin: 1.5rem 0;
 }
@@ -504,6 +513,7 @@ textarea {
 
 .team-member img {
   width: 100%;
+  height: auto;
   border-radius: 50%;
 }
 
@@ -570,6 +580,7 @@ textarea {
 
 .cart-img {
   width: 80px;
+  height: auto;
   border-radius: 8px;
 }
 
@@ -709,3 +720,6 @@ textarea {
     min-height: 70vh;
   }
 }
+
+.hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+.logo img { width: 160px; height: 48px; }

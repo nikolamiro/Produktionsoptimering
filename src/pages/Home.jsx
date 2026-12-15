@@ -1,3 +1,4 @@
+import Image from '../components/Image'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Hero from '../components/Hero'
@@ -43,7 +44,7 @@ export default function Home() {
       </div>
 
       <div className="section split">
-        <img src="/images/about/interior.png" className="split-img" />
+        <Image src="/images/about/interior.png" alt="Sittplatser och bageridisk hos Fikabaren" className="split-img" />
         <div>
           <h3>Ett vardagsrum för hela kvarteret</h3>
           <p>
@@ -58,7 +59,7 @@ export default function Home() {
         <h3>Från vårt Instagram</h3>
         <div className="gallery">
           {products.slice(0, 8).map((p) => (
-            <img key={p.id} src={p.image} />
+            <Image key={p.id} src={p.image} alt={p.name} />
           ))}
         </div>
       </div>

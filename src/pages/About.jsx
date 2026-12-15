@@ -1,3 +1,4 @@
+import Image from '../components/Image'
 import { Bar, Line } from 'react-chartjs-2'
 import 'chart.js/auto'
 
@@ -14,7 +15,7 @@ export default function About() {
   return (
     <div className="page">
       <div className="page-title">Om Fikabaren</div>
-      <img src="/images/about/interior.png" className="about-hero" />
+      <Image src="/images/about/interior.png" alt="Sittplatser och bageridisk hos Fikabaren" className="about-hero" />
 
       <div className="about-text">
         <p>
@@ -51,7 +52,7 @@ export default function About() {
       <div className="team">
         {team.map((m) => (
           <div key={m.name} className="team-member">
-            <img src={m.image} />
+            <Image src={m.image} alt={m.name} />
             <div className="team-name">{m.name}</div>
             <div className="muted">{m.role}</div>
           </div>

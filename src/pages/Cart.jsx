@@ -1,3 +1,4 @@
+import Image from '../components/Image'
 import { Link } from 'react-router-dom'
 import { useState } from 'react'
 import { useCart } from '../context/CartContext'
@@ -30,7 +31,7 @@ export default function Cart() {
           <div className="cart">
             {items.map(({ id, qty, product }) => (
               <div key={id} className="cart-row">
-                <img src={product.image} className="cart-img" />
+                <Image src={product.image} alt={product.name} className="cart-img" />
                 <div className="cart-name">{product.name}</div>
                 <div className="qty">
                   <div className="btn btn-icon" onClick={() => setQty(id, qty - 1)}><Icon name="Minus" size={16} /></div>

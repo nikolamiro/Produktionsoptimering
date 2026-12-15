@@ -1,3 +1,4 @@
+import Image from './Image'
 import { useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
@@ -12,7 +13,7 @@ export default function Header() {
     <div className="header">
       <div className="header-inner">
         <div className="logo" onClick={() => navigate('/')}>
-          <img src="/images/logo.png" />
+          <Image src="/images/logo.png" alt="Fikabaren, startsida" loading="eager" sizes="160px" />
         </div>
 
         <div className={`nav ${open ? 'nav-open' : ''}`}>

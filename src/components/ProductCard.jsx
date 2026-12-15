@@ -1,3 +1,4 @@
+import Image from './Image'
 import { Link } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
 import { formatPrice } from '../utils/format'
@@ -9,7 +10,7 @@ export default function ProductCard({ product }) {
   return (
     <div className="card">
       <Link to={`/meny/${product.id}`}>
-        <img src={product.image} className="card-img" />
+        <Image src={product.image} alt={product.name} className="card-img" />
       </Link>
       <div className="card-body">
         <div className="card-title">{product.name}</div>

@@ -5,3 +5,5 @@ dist/
 reports/generated/
 reports/**/raw/
 monitoring-input/
+src/assets/optimized/
+src/data/generated-images.js
